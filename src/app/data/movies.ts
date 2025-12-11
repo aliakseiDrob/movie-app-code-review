@@ -5,7 +5,7 @@ export const movies: Movie[] = [
     kinopoiskId: 5047468,
     nameRu: 'Холоп 2',
     nameEn: '',
-    year: 2023,
+    year: 2027,
     posterUrl: 'https://kinopoiskapiunofficial.tech/images/posters/kp/5047468.jpg',
     posterUrlPreview: 'https://kinopoiskapiunofficial.tech/images/posters/kp_small/5047468.jpg',
     countries: [
@@ -19,13 +19,13 @@ export const movies: Movie[] = [
       },
     ],
     duration: 119,
-    premiereRu: '2024-01-01',
+    premiereRu: '2027-01-01',
   },
   {
     kinopoiskId: 5047464,
     nameRu: 'Бременские музыканты',
     nameEn: '',
-    year: 2023,
+    year: 2029,
     posterUrl: 'https://kinopoiskapiunofficial.tech/images/posters/kp/5047464.jpg',
     posterUrlPreview: 'https://kinopoiskapiunofficial.tech/images/posters/kp_small/5047464.jpg',
     countries: [
@@ -45,7 +45,7 @@ export const movies: Movie[] = [
       },
     ],
     duration: 116,
-    premiereRu: '2024-01-01',
+    premiereRu: '2029-01-01',
   },
   {
     kinopoiskId: 4860047,
@@ -83,7 +83,7 @@ export const movies: Movie[] = [
     kinopoiskId: 5129233,
     nameRu: 'Астроскоп: Смотрим на звёзды',
     nameEn: 'Stargazer: Astroscope',
-    year: 2022,
+    year: 2026,
     posterUrl: 'https://kinopoiskapiunofficial.tech/images/posters/kp/5129233.jpg',
     posterUrlPreview: 'https://kinopoiskapiunofficial.tech/images/posters/kp_small/5129233.jpg',
     countries: [
@@ -100,7 +100,7 @@ export const movies: Movie[] = [
       },
     ],
     duration: 119,
-    premiereRu: '2025-01-01',
+    premiereRu: '2026-01-01',
   },
   {
     kinopoiskId: 1166627,
