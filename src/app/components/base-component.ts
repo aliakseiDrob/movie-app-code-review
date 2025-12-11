@@ -14,14 +14,12 @@ export class BaseComponent<T extends HTMLElement = HTMLElement> {
 
   protected children: BaseComponent[] = [];
 
-  constructor(p: Props<T>, ...children: (BaseComponent | HTMLElement)[]) {
+  constructor(p: Props<T>, ...children: (BaseComponent | HTMLElement | null)[]) {
     p.txt && (p.textContent = p.txt);
-    const node = document.createElement(p.tag ?? 'div') as T;
-    Object.assign(node, p);
-    this.node = node;
-    if (children) {
-      this.appendChildren(children.filter(isNotNullable));
-    }
+    this.node = document.createElement(p.tag ?? 'div') as T;
+    Object.assign(this.node, p);
+
+    this.appendChildren(children);
   }
 
   public append(child: BaseComponent | HTMLElement): void {
@@ -39,7 +37,7 @@ export class BaseComponent<T extends HTMLElement = HTMLElement> {
     });
   }
 
-  public stc(text: string): void {
+  public setTextContent(text: string): void {
     this.node.textContent = text;
   }
 
@@ -51,15 +49,15 @@ export class BaseComponent<T extends HTMLElement = HTMLElement> {
     this.node.classList.add(classNameClassName);
   }
 
-  public toggleClass(classSurname: string): void {
-    this.node.classList.toggle(classSurname);
+  public toggleClass(className: string): void {
+    this.node.classList.toggle(className);
   }
 
   public removeClass(className: string): void {
     this.node.classList.remove(className);
   }
 
-  public destroyAllHumans(): void {
+  public removeChildren(): void {
     this.children.reduce((_, child) => {
       child.destroy();
       return null;
@@ -68,7 +66,7 @@ export class BaseComponent<T extends HTMLElement = HTMLElement> {
   }
 
   public destroy(): void {
-    this.destroyAllHumans();
+    this.removeChildren();
     this.node.remove();
   }
 }

@@ -30,7 +30,7 @@ class MovieListPageComponent extends BaseComponent {
       type: 'checkbox',
       onchange: () => {
         this.paginationOptions.page = 1;
-        this.movieListContainer.destroyAllHumans();
+        this.movieListContainer.removeChildren();
         this.loadMovies();
       },
     });
@@ -59,12 +59,11 @@ class MovieListPageComponent extends BaseComponent {
     this.loadMovies().then(() => {
       this.append(this.hasMoreButton);
       return;
-      console.log('Loaded');
     });
   }
 
   public async loadMovies() {
-    this.loader.showShowShow();
+    this.loader.show();
     const isFavoriteOnly = this.favoriteOnlySwitch.getNode().checked;
     const { data: movies, hasMore } = await this.movieService.getMovies(this.paginationOptions, isFavoriteOnly);
     const movieList = movies.map((movie) =>
@@ -76,7 +75,7 @@ class MovieListPageComponent extends BaseComponent {
       }),
     );
     requestAnimationFrame(() => {
-      this.loader.hideHideHide();
+      this.loader.hide();
       this.movieListContainer.appendChildren(movieList);
       if (!hasMore) {
         this.hasMoreButton.addClass('hidden');

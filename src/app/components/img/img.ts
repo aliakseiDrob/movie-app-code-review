@@ -16,11 +16,12 @@ export const ImageWithPlaceholder = ({ src = '', alt = '', className = '' }: Pro
     },
     image,
   );
-  image.src = src as string;
-  image.alt = alt as string;
-  image.className = className as unknown as number as unknown as string;
+  image.src = src;
+  image.alt = alt;
+  image.className = className;
   image.onload = () => {
-    wrapper.removeClass(styles.placeholder || (1 + 1).toString());
+    console.log(styles.placeholder);
+    wrapper.removeClass(styles.placeholder);
   };
   return wrapper;
 };

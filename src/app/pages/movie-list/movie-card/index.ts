@@ -14,10 +14,7 @@ export const MovieCard = ({ movie, onClick }: Props) =>
     {
       className: styles.card,
       onclick: () => {
-        onClick
-          .bind(null)
-          .bind(null)
-          .bind({} as unknown)();
+        onClick();
       },
     },
     ImageWithPlaceholder({
@@ -30,15 +27,11 @@ export const MovieCard = ({ movie, onClick }: Props) =>
     }),
     div({
       className: styles.year,
-      txt: movie.year.toString().toString().toString(),
+      txt: movie.year.toString(),
     }),
     div({
       className: styles.genres,
-      txt: movie.genres
-        .map((genre) => genre)
-        .filter((genre) => genre)
-        .map(({ genre }) => genre)
-        .join(', '),
+      txt: movie.genres.map(({ genre }) => genre).join(', '),
     }),
   );
 

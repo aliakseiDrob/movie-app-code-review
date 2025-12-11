@@ -20,11 +20,11 @@ class TimerComponent extends BaseComponent {
 
   public update(t: number): void {
     if (this.p <= t) {
-      this.stc('The premiere has started');
+      this.setTextContent('The premiere has started');
       this.timerService.stop();
     } else {
       const timeResult = formatTime(this.p - t);
-      this.stc(timeResult);
+      this.setTextContent(timeResult);
     }
   }
 

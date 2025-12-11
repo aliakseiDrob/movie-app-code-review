@@ -13,8 +13,8 @@ export const MyfavoriteComponent = ({ txt, onClick, className }: Props) =>
     tag: 'button',
     className: `${styles.button} ${className || ''}`,
     txt,
-    onclick: (PreventDefault: Event) => {
-      PreventDefault.preventDefault();
+    onclick: (event: Event) => {
+      event.preventDefault();
       onClick?.();
     },
   });
