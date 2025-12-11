@@ -14,7 +14,7 @@ export class BaseComponent<T extends HTMLElement = HTMLElement> {
 
   protected children: BaseComponent[] = [];
 
-  constructor(p: Props<T>, ...children: (BaseComponent | HTMLElement | null)[]) {
+  constructor(p: Props<T>, ...children: (BaseComponent | HTMLElement)[]) {
     p.txt && (p.textContent = p.txt);
     const node = document.createElement(p.tag ?? 'div') as T;
     Object.assign(node, p);
